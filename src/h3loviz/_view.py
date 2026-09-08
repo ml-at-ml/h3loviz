@@ -230,7 +230,7 @@ class H3View(pn.viewable.Viewer):
             and not isinstance(select_coords, Mapping)
         ):
             raise TypeError(
-                "select_coords must be a mapping of coordinate names to scalar values, or None."
+                f"select_coords must be a mapping of coordinate names to scalar values, or None. Got {type(select_coords).__name__}: {select_coords}."
             )
         explicit = (
             {}
@@ -387,29 +387,28 @@ class H3View(pn.viewable.Viewer):
             bounds=raster.attrs["bounds"],
         )
 
-    def show(self, *, controls: bool | None = None):
+    def show(self, *, controls: bool | None = None, **opts_kwargs):
         """Return the same Panel layout on every call; optionally hide its controls."""
         if controls is not None:
             self._controls_enabled = controls
             self._sync_controls()
         if self._display is None:
+            opts_kwargs.setdefault("cmap", "plasma_r")
+            opts_kwargs.setdefault("clim", (0.001, 10.0))
+            opts_kwargs.setdefault("colorbar", True)
+            opts_kwargs.setdefault("tools", ["hover"])
+            opts_kwargs.setdefault("framewise", False)
+            opts_kwargs.setdefault("width", 900)
+            opts_kwargs.setdefault("height", 600)
             self._field = hv.DynamicMap(
                 self._sample_view, streams=[self.range_stream, self.update_stream]
-            ).opts(
-                projection=self.projection,
-                cmap="plasma",
-                cnorm="eq_hist",
-                colorbar=True,
-                tools=["hover"],
-                framewise=False,
-                width=900,
-                height=600,
-            )
+            ).opts(projection=self.projection)
             self.range_stream.source = self._field
             self._pane = pn.pane.HoloViews(
                 self._field * gv.feature.coastline * gv.feature.borders
             )
             self._display = pn.Row(self._pane, self._controls)
+        self._field.opts(**opts_kwargs)
         return self._display
 
     def __panel__(self):
