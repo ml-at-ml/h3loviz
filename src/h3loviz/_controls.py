@@ -16,7 +16,9 @@ def _widget(name, label, options, current):
         # which can invalidate a Python date default. Preserve source scalars.
         widget_type = pn.widgets.Select if None in values else pn.widgets.DiscreteSlider
         widget = widget_type(
-            label=label, options={str(value): value for value in values}, value=current
+            **{"label" if "label" in widget_type.param else "name": label},
+            options={str(value): value for value in values},
+            value=current,
         )
     else:
         dim = hv.Dimension(name, label=label, values=values, default=current)

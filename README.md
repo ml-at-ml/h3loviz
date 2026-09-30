@@ -11,6 +11,8 @@ pixel can be missed. Aggregate observations into cells before passing them in.
 
 ## Install
 
+Requires Python 3.12 or newer.
+
 ```sh
 uv add h3loviz
 # For direct Polars input:
