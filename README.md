@@ -1,5 +1,8 @@
 # h3loviz
 
+## (warning: vibecoded to scratch an itch. Project is likely to stay mostly unmaintained.)
+- TODO: clean up claude-isms from this README and docs
+
 Render tabular H3 data as interactive raster maps in the HoloViz ecosystem.
 Pass an eager pandas or Polars dataframe, select a coordinate slice, and pan or
 zoom to resample its H3 values at the viewport's pixel centers.
